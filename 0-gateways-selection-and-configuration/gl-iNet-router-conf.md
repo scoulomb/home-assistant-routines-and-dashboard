@@ -49,3 +49,12 @@ Keeping a stable IP for the SLZB-M3 resolves two downstream issues that appear w
 - **Matter (OTBR)** — the OpenThread Border Router add-on reports errors. Fix: go to http://homeassistant.local:8123/config/repairs and restart the affected component  (or via apps: http://homeassistant.local:8123/config/apps/installed)
 
 <!-- OK:19 jul 3:20 am fully ccl -->
+
+## Same applies to the Atoll web UI
+
+The Atoll web UI (`http://192.168.8.140/webclient`) is embedded as an iframe in the HiFi dashboard — see [hifi-dashboard.yaml](../2-dashboards/hifi-dashboard/hifi-dashboard.yaml). It requires a stable IP for the same reasons as the SLZB-M3: if the Atoll device moves to a different address, the iframe breaks.
+
+Apply the same static IP reservation steps described above. The static lease can be added directly at http://192.168.8.1/#/lanip without going through the clients list first. Don't forget to apply the change — the device needs a full restart (plug/unplug or button on back, no stand-by)
+
+<!-- http://192.168.8.1/#/clients -> old IP not possible to reboot by softare unlike MRW -->
+<!-- works -->
