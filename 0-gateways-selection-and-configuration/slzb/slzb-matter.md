@@ -539,7 +539,7 @@ The SwitchBot Curtain motor is a **Bluetooth** device — it has no Zigbee, Thre
 
 ## Local and Remote access, Home Assistant vs Hue app, remote access connection direction
 
-Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 onward)](#thread-capable-bulbs-late-2025-onward) (options 1, 2, 3 to connect a bulb) and linking them to [Architecture with all fabrics and border routers](#architecture-with-all-fabrics-and-border-routers) (which details option 3) in terms of remote access flow and socket direction (see `External-IP-TCP-socket-establishment-direction-and-message-flow-direction.md`):
+Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 onward)](#thread-capable-bulbs-late-2025-onward) (options 1, 2, 3 to connect a bulb) and linking them to [Architecture with all fabrics and border routers](#architecture-with-all-fabrics-and-border-routers) (which details option 3) in terms of remote access flow and socket direction (see `External-IP-TCP-socket-establishment-direction-and-message-flow-direction.md`)<!-- stop link here-->:
 
 | Path | Local access flow | Remote access flow | Remote socket direction | Diagram ref. |
 |------|------------------|--------------------|------------------------|---------------|
@@ -573,3 +573,5 @@ The table above also applies to Eve devices — for the Eve Weather, we used opt
 
 <!-- OK:19 jul 3:20 am fully ccl -->
 <!-- 3:36 pm FULLY reccl done -->
+
+<!-- valid OK 3:42pm, doubt but addition OK in prev ci do not check: bd51fa82e9eb46dd0112da82b8bb4b00a4f3c459 OK-->

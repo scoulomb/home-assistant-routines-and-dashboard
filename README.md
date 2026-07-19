@@ -35,6 +35,7 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 - ~~SLZB [Zigbee](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) and  [Matter](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) are concluded~~
   - ~~Add matter: 2 EVE devices and Ikea door~~
   - ~~Zigbee: Ikea button, and also zs06~~
+  - ~~Indepenent from f1dbb44ade87b6585897ea709c36a3933a1b827~~
 
 - Leverage [ikea button script](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827 as setup done)
 
@@ -48,6 +49,7 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 - Hue plug avec multi
 
 - esp32 staging and led 
+- esp32 climate
 
 - Add tahoma, tuya, hue, esp32 gateway, netatmo sec
 and external access

@@ -125,3 +125,5 @@ See [also comment in SLZB matter](./slzb-matter.md#first-generation-of-ikea-devi
 
 <!-- OK:19 jul 3:20 am fully ccl -->
 <!-- ccl, doing script track independently -->
+
+See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction)
