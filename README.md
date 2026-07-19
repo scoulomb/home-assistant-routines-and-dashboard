@@ -37,14 +37,14 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
   - ~~Zigbee: Ikea button, and also zs06~~
   - ~~Indepenent from f1dbb44ade87b6585897ea709c36a3933a1b827~~
 
+- ~~second zs06 using [Zigbee](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#zs06-and-ufo-r11-ir-blasters) STOP (other device water leak not detailled OK)~~
+
 - Leverage [ikea button script](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827 as setup done)
 
 - Leverage [IKEA device door](0-gateways-selection-and-configuration/slzb/slzb-matter.md#ikea-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
   - Matter setup only, [cf](0-gateways-selection-and-configuration/slzb/slzb-matter.md#second-generation-of-ikea-devices)
 
 - Leverage [EVE](0-gateways-selection-and-configuration/slzb/slzb-matter.md) with Dashboard/Ulanzi
-
-- second zs06
 
 - Hue plug avec multi
 
