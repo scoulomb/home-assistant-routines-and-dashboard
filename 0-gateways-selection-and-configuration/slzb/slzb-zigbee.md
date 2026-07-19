@@ -136,7 +136,7 @@ See also [UFO-R11-unresponsive-issue.md](../../1-configuration/scripts/zigbee-tu
 
 It was also necessary to power-cycle (unplug/replug) the ZS06 IR blaster after reloading the scripts config — see [sync-to-ha-README.md](../../../sync-to-ha-README.md) for the reload procedure.
 
-See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction) <!-- OK CCL, confirmed -->
+See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction) <!-- OK CCL, confirmed, recf no dive more -->
 
 <!-- OK:19 jul 3:20 am fully ccl -->
 <!-- ccl, doing script track independently -->
