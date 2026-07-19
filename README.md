@@ -83,3 +83,4 @@ same with repo home-assistant-routines-and-dashboard
 Forbidden to check ci before 8bad4e72731ca9ea804450388727dd159687d8b7
 Outgoing change is push
 19july 26 5:20pm: OK check DONE STOP
+Do not check before 63dfad814b55436587807f47221fce35ed000c1c
