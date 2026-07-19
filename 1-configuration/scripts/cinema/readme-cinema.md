@@ -32,4 +32,4 @@ Scenes can only set entity states — they cannot call other scripts or services
 ## Dependencies
 
 - [heos-avr-scripts.yaml](../heos-avr/heos-avr-scripts.yaml) — AVR power and input selection
-- [ir-scripts.yaml](../zigbee-tuya-ir-module-with-slzb/ir-scripts.yaml) — Optoma IR control (`script.optoma_on` / `script.optoma_off`)
+- [ir-scripts.yaml](../zigbee-tuya-ir-module-with-slzb/ir-scripts.yaml) — Optoma IR control (`script.optoma_on_zs06_bedroom` / `script.optoma_off_zs06_bedroom`)

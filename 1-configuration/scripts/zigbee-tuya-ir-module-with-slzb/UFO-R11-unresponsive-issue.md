@@ -77,3 +77,6 @@ Trade-off: requires USB power, limiting placement options.
 We use the **ZS06** (USB-powered) as primary IR blaster. When using the UFO-R11, we apply **Solution 1** (reduced reporting interval).
 
 See also the troubleshooting section in [zigbee-ZS06-and-UFO-R11.md](zigbee-ZS06-and-UFO-R11.md#-tips--troubleshooting).
+
+
+As a last resort, the UFO-R11 was replaced by a ZS06 due to persistent instability — see [ZS06 and UFO-R11 IR blasters](../../../0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#zs06-and-ufo-r11-ir-blasters).

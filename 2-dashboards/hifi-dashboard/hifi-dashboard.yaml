@@ -55,7 +55,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_turn_on_off_ufo_r11
+                entity_id: script.atoll_preamp_turn_on_off_zs06_bedroom
           - type: button
             name: Mute
             icon: mdi:volume-mute
@@ -63,7 +63,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_mute_ufo_r11
+                entity_id: script.atoll_preamp_mute_zs06_bedroom
           - type: button
             name: Display
             icon: mdi:monitor
@@ -71,7 +71,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_disp_ufo_r11
+                entity_id: script.atoll_preamp_disp_zs06_bedroom
           - type: button
             name: USB
             icon: mdi:usb
@@ -79,7 +79,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_source_usb_ufo_r11
+                entity_id: script.atoll_preamp_source_usb_zs06_bedroom
           - type: button
             name: Vol -
             icon: mdi:volume-minus
@@ -87,7 +87,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_vol_less_ufo_r11
+                entity_id: script.atoll_preamp_vol_less_zs06_bedroom
           - type: button
             name: Vol +
             icon: mdi:volume-plus
@@ -95,7 +95,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_vol_plus_ufo_r11
+                entity_id: script.atoll_preamp_vol_plus_zs06_bedroom
           - type: button
             name: Sel -
             icon: mdi:skip-previous
@@ -103,7 +103,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_sel_less_ufo_r11
+                entity_id: script.atoll_preamp_sel_less_zs06_bedroom
           - type: button
             name: Sel +
             icon: mdi:skip-next
@@ -111,7 +111,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_sel_plus_ufo_r11
+                entity_id: script.atoll_preamp_sel_plus_zs06_bedroom
           - type: button
             name: CD
             icon: mdi:disc
@@ -119,7 +119,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_source_cd_ufo_r11
+                entity_id: script.atoll_preamp_source_cd_zs06_bedroom
           - type: button
             name: Tuner
             icon: mdi:radio
@@ -127,7 +127,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_source_tuner_ufo_r11
+                entity_id: script.atoll_preamp_source_tuner_zs06_bedroom
           - type: button
             name: Tape
             icon: mdi:cassette
@@ -135,7 +135,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_source_tape_ufo_r11
+                entity_id: script.atoll_preamp_source_tape_zs06_bedroom
           - type: button
             name: AUX
             icon: mdi:audio-input-stereo-minijack
@@ -143,7 +143,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_preamp_source_aux_ufo_r11
+                entity_id: script.atoll_preamp_source_aux_zs06_bedroom
 
       - type: markdown
         content: |
@@ -167,7 +167,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_turn_on_off_ufo_r11
+                    entity_id: script.streamer_turn_on_off_zs06_bedroom
               - type: button
                 name: Vol -
                 icon: mdi:volume-minus
@@ -175,7 +175,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_vol_less_ufo_r11
+                    entity_id: script.streamer_vol_less_zs06_bedroom
               - type: button
                 name: Vol +
                 icon: mdi:volume-plus
@@ -183,7 +183,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_vol_plus_ufo_r11
+                    entity_id: script.streamer_vol_plus_zs06_bedroom
 
           # Row 2: Transport controls
           - type: grid
@@ -197,7 +197,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_control_previous_ufo_r11
+                    entity_id: script.streamer_control_previous_zs06_bedroom
               - type: button
                 name: Pause
                 icon: mdi:pause
@@ -205,7 +205,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_control_pause_ufo_r11
+                    entity_id: script.streamer_control_pause_zs06_bedroom
               - type: button
                 name: Stop
                 icon: mdi:stop
@@ -213,7 +213,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_control_stop_ufo_r11
+                    entity_id: script.streamer_control_stop_zs06_bedroom
               - type: button
                 name: Next
                 icon: mdi:skip-next
@@ -221,7 +221,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_control_next_ufo_r11
+                    entity_id: script.streamer_control_next_zs06_bedroom
 
           # D-pad: row with Back | Up | (empty)
           - type: grid
@@ -235,7 +235,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_back_ufo_r11
+                    entity_id: script.streamer_navigation_back_zs06_bedroom
               - type: button
                 name: Up
                 icon: mdi:arrow-up-bold
@@ -243,7 +243,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_up_ufo_r11
+                    entity_id: script.streamer_navigation_up_zs06_bedroom
               - type: button
                 name: ""
                 icon: ""
@@ -262,7 +262,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_left_ufo_r11
+                    entity_id: script.streamer_navigation_left_zs06_bedroom
               - type: button
                 name: OK
                 icon: mdi:check-bold
@@ -270,7 +270,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_ok_ufo_r11
+                    entity_id: script.streamer_navigation_ok_zs06_bedroom
               - type: button
                 name: Right
                 icon: mdi:arrow-right-bold
@@ -278,7 +278,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_right_ufo_r11
+                    entity_id: script.streamer_navigation_right_zs06_bedroom
 
           # D-pad: (empty) | Down | (empty)
           - type: grid
@@ -297,7 +297,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_navigation_down_ufo_r11
+                    entity_id: script.streamer_navigation_down_zs06_bedroom
               - type: button
                 name: ""
                 icon: ""
@@ -316,7 +316,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_coax1_ufo_r11
+                    entity_id: script.streamer_source_coax1_zs06_bedroom
               - type: button
                 name: COAX2
                 icon: mdi:audio-input-rca
@@ -324,7 +324,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_coax2_ufo_r11
+                    entity_id: script.streamer_source_coax2_zs06_bedroom
               - type: button
                 name: OPT1
                 icon: mdi:audio-video
@@ -332,7 +332,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_opt1_ufo_r11
+                    entity_id: script.streamer_source_opt1_zs06_bedroom
               - type: button
                 name: OPT2
                 icon: mdi:audio-video
@@ -340,7 +340,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_opt2_ufo_r11
+                    entity_id: script.streamer_source_opt2_zs06_bedroom
               - type: button
                 name: LINE1
                 icon: mdi:audio-input-stereo-minijack
@@ -348,7 +348,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_line1_ufo_r11
+                    entity_id: script.streamer_source_line1_zs06_bedroom
               - type: button
                 name: LINE2
                 icon: mdi:audio-input-stereo-minijack
@@ -356,7 +356,7 @@ views:
                   action: call-service
                   service: script.turn_on
                   target:
-                    entity_id: script.streamer_source_line2_ufo_r11
+                    entity_id: script.streamer_source_line2_zs06_bedroom
 
       - type: grid
         title: Atoll DAC
@@ -370,7 +370,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_dac_power_ufo_r11
+                entity_id: script.atoll_dac_power_zs06_bedroom
           - type: button
             name: Sel -
             icon: mdi:skip-previous
@@ -378,7 +378,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_dac_sel_less_ufo_r11
+                entity_id: script.atoll_dac_sel_less_zs06_bedroom
           - type: button
             name: Sel +
             icon: mdi:skip-next
@@ -386,7 +386,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.atoll_dac_sel_plus_ufo_r11
+                entity_id: script.atoll_dac_sel_plus_zs06_bedroom
 
       - type: grid
         title: AVR (HEOS) + Optoma
@@ -449,7 +449,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.optoma_on
+                entity_id: script.optoma_on_zs06_bedroom
           - type: button
             name: Optoma Off
             icon: mdi:projector-off
@@ -457,7 +457,7 @@ views:
               action: call-service
               service: script.turn_on
               target:
-                entity_id: script.optoma_off
+                entity_id: script.optoma_off_zs06_bedroom
 
   - title: Living Room
     path: living-room

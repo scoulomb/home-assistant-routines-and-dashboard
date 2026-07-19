@@ -123,7 +123,20 @@ Note same process as with their hubs.
 
 See [also comment in SLZB matter](./slzb-matter.md#first-generation-of-ikea-devices)
 
+
+## ZS06 and UFO-R11 IR blasters
+
+We have 2× ZS06 and 1× UFO-R11. The UFO-R11 in the bedroom was replaced by a ZS06 due to instability.
+
+To add a ZS06, follow the [Add a device](#add-a-device) section above.
+
+> **Note — newer ZS06 not recognized by Z2M:** A newer ZS06 unit was not recognized after pairing. The fix was to update Z2M to the latest version via **Settings → Add-ons → Zigbee2MQTT → Update**, then restart. After the update, the device was recognized correctly.
+
+See also [UFO-R11-unresponsive-issue.md](../../1-configuration/scripts/zigbee-tuya-ir-module-with-slzb/UFO-R11-unresponsive-issue.md) for the full troubleshooting history that led to this replacement, and [zigbee-ZS06-and-UFO-R11.md — UFO-R11 replaced by ZS06](../../1-configuration/scripts/zigbee-tuya-ir-module-with-slzb/zigbee-ZS06-and-UFO-R11.md#ufo-r11-replaced-by-zs06) for the script address update details.
+
+
+See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction) <!-- OK CCL, confirmed -->
+
 <!-- OK:19 jul 3:20 am fully ccl -->
 <!-- ccl, doing script track independently -->
-
-See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction)
+<!-- 19 jul 26 add zs06 ccl OK RECONFIRMED-->

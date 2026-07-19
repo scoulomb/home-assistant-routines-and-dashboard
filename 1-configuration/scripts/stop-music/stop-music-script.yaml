@@ -33,12 +33,12 @@ stop_music:
           - media_player.denon_avr_x2700h
     - action: script.turn_on
       target:
-        entity_id: script.atoll_preamp_turn_on_off_ufo_r11
+        entity_id: script.atoll_preamp_turn_on_off_zs06_bedroom
     - delay:
         seconds: 2
     - action: script.turn_on
       target:
-        entity_id: script.atoll_dac_power_ufo_r11
+        entity_id: script.atoll_dac_power_zs06_bedroom
     - delay:
         seconds: 2
     - action: script.turn_on

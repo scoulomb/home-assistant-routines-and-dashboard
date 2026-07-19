@@ -148,6 +148,10 @@ See [Generated scripts.yaml](scripts.yaml).
 - Solved issue on UFO-R11 by removing batteries
 - If a HEOS device disappears, unplug and reconnect/reset it.
 
+## UFO-R11 replaced by ZS06
+
+> **Note — UFO-R11 replaced by ZS06 (bedroom):** The UFO-R11 (`0xfc4d6afffe2ea860`) was replaced by a ZS06 (`0xb0e8e8fffe44847a`) in the bedroom due to persistent instability. All `_zs06_bedroom` scripts in [ir-scripts.yaml](ir-scripts.yaml) now target the new address. See [UFO-R11-unresponsive-issue.md](UFO-R11-unresponsive-issue.md) for the full troubleshooting history and [slzb-zigbee.md — ZS06 and UFO-R11 IR blasters](../../../0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#zs06-and-ufo-r11-ir-blasters) for the setup notes.
+
 ## ➡️ Next Step: Build the Dashboard
 
 Now that the scripts are in place, the next step is to build a Home Assistant dashboard on top of them.
