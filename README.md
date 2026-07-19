@@ -47,6 +47,7 @@ and external access
 
 - All comments in [configuration.yaml](./1-configuration/configuration.yaml) are reviewed and up to date (includes pyscript)
 
+CHECK ALL OK
 <!--
 Legacy conclusion:
 - SLZB IR module: TODO FIX ONLY + optional AC => CCL: https://github.com/scoulomb/home-assistant/commit/52642e2fe2273d89791927f60d153c4ba326b888#commitcomment-162492611 
