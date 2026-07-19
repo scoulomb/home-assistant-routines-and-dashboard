@@ -108,3 +108,20 @@ Then integration on HA, and can use as trigger and dashboard (auto-gen)
 
 See [Zigbee ZS06 and UFO-R11 integration for advanced IR options](slzb-advanced/zigbee-ZS06-and-UFO-R11.md)
 <!-- above ccl OK -->
+
+## Ikea Zigbee devices
+
+### Pairing SOMRIG / RODRET
+
+1. **Factory reset** the device: quick-press the pairing button **exactly 4 times** within 5 seconds.
+   > Reference: [RODRET manual](https://www.ikea.com/be/fr/manuals/rodret-variateur-d-intensite-interrupteur-connecte-blanc__AA-2386992-2-101.pdf)
+   > *"To reset and remove all connected products, quick-press the pairing button 4 times (within 5 seconds).
+
+2. In Z2M, enable **Permit join** to allow the device to pair. 
+
+Note same process as with their hubs.
+
+See [also comment in SLZB matter](./slzb-matter.md#first-generation-of-ikea-devices)
+
+<!-- OK:19 jul 3:20 am fully ccl -->
+<!-- ccl, doing script track independently -->

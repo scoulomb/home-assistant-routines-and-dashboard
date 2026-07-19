@@ -33,6 +33,13 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 
 - Improve dashboards 
 
+- configue ikea button
+
+- Add tahoma, tuya, hue, esp32 gateway
+and external access
+
+- comments apple notes
+
 - All comments in [configuration.yaml](./1-configuration/configuration.yaml) are reviewed and up to date (includes pyscript)
 
 <!--
