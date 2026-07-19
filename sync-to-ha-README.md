@@ -27,10 +27,12 @@ It also creates an empty `/config/ui-lovelace.yaml` if it doesn't exist (require
 # First time: clone the repo
 cd /root/custom-git-repo
 # Tip: the VS Code add-on terminal does not support paste, so create a
-# small shell script with the git clone command, chmod u+x it, and run it.
-git clone git@github.com:scoulomb/home-assistant-routines-and-dashboard.git
+# small shell script with the git clone command, chmod u+x it, and run it.(we can not copy in termincal but can create a new file and paste content)
+## git clone git@github.com:scoulomb/home-assistant-routines-and-dashboard.git, assume SSH not working when no credentials
+git clone https://github.com/scoulomb/home-assistant-routines-and-dashboard.git
 
-# Sync (first time and after each change)
+# Sync (first time (pull does not hurt)and after each change)
+# Use tip again
 cd /root/custom-git-repo/home-assistant-routines-and-dashboard
 git pull && bash sync-to-ha.sh
 ```

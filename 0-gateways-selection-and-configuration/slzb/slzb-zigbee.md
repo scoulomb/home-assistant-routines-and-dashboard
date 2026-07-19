@@ -134,6 +134,7 @@ To add a ZS06, follow the [Add a device](#add-a-device) section above.
 
 See also [UFO-R11-unresponsive-issue.md](../../1-configuration/scripts/zigbee-tuya-ir-module-with-slzb/UFO-R11-unresponsive-issue.md) for the full troubleshooting history that led to this replacement, and [zigbee-ZS06-and-UFO-R11.md — UFO-R11 replaced by ZS06](../../1-configuration/scripts/zigbee-tuya-ir-module-with-slzb/zigbee-ZS06-and-UFO-R11.md#ufo-r11-replaced-by-zs06) for the script address update details.
 
+It was also necessary to power-cycle (unplug/replug) the ZS06 IR blaster after reloading the scripts config — see [sync-to-ha-README.md](../../../sync-to-ha-README.md) for the reload procedure.
 
 See [local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction(./slzb-matter.md#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction) <!-- OK CCL, confirmed -->
 
