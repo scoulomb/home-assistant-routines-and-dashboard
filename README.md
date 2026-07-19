@@ -73,3 +73,6 @@ git push --set-upstream origin main
 same with repo home-assistant-routines-and-dashboard
 
 -->
+
+Forbidden to check ci before 8bad4e72731ca9ea804450388727dd159687d8b7
+Outgoin\g change is push
