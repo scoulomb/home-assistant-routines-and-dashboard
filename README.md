@@ -28,14 +28,19 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 - ~~**Sync**~~: done — [sync-to-ha.sh](./sync-to-ha.sh) copies repo to HA (see [sync-to-ha-README.md](./sync-to-ha-README.md))
 
 - **AC / climate control** integration (via Tahoma or Onecta)  (see [1-configuration/README.md](./1-configuration/README.md#ha-ui))
-
-- [IKEA device door](0-gateways-selection-and-configuration/slzb/slzb-matter.md#ikea-devices)) and netatmo sec out
+ and netatmo sec out
 
 - Improve dashboards 
 
-- configue ikea button
+- Leverage [ikea button script](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827 as setup done)
 
-- Add tahoma, tuya, hue, esp32 gateway
+- Leverage [IKEA device door](0-gateways-selection-and-configuration/slzb/slzb-matter.md#ikea-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
+  - Matter setup only, [cf](0-gateways-selection-and-configuration/slzb/slzb-matter.md#second-generation-of-ikea-devices)
+
+- Setup second eve (ok as setup alreadu described here [eve](0-gateways-selection-and-configuration/slzb/slzb-matter.md) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
+
+
+- Add tahoma, tuya, hue, esp32 gateway, netatmo sec
 and external access
 
 - comments apple notes
