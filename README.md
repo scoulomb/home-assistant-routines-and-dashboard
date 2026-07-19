@@ -32,12 +32,16 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 
 - Improve dashboards 
 
+- ~~SLZB [Zigbee](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) and  [Matter](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) are concluded~~
+  - ~~Add matter: 2 EVE devices and Ikea door~~
+  - ~~Zigbee: Ikea button, and also zs06~~
+
 - Leverage [ikea button script](0-gateways-selection-and-configuration/slzb/slzb-zigbee.md#ikea-zigbee-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827 as setup done)
 
 - Leverage [IKEA device door](0-gateways-selection-and-configuration/slzb/slzb-matter.md#ikea-devices) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
   - Matter setup only, [cf](0-gateways-selection-and-configuration/slzb/slzb-matter.md#second-generation-of-ikea-devices)
 
-- Setup second eve (ok as setup alreadu described here [eve](0-gateways-selection-and-configuration/slzb/slzb-matter.md) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
+- Leverage [EVE](0-gateways-selection-and-configuration/slzb/slzb-matter.md) with Dashboard/Ulanzi
 
 - second zs06
 
@@ -75,4 +79,4 @@ same with repo home-assistant-routines-and-dashboard
 -->
 
 Forbidden to check ci before 8bad4e72731ca9ea804450388727dd159687d8b7
-Outgoin\g change is push
+Outgoing change is push
