@@ -39,6 +39,11 @@ Content originally in https://github.com/scoulomb/home-assistant/blob/main/2025-
 
 - Setup second eve (ok as setup alreadu described here [eve](0-gateways-selection-and-configuration/slzb/slzb-matter.md) (independent from f1dbb44ade87b6585897ea709c36a3933a1b827)
 
+- second zs06
+
+- Hue plug avec multi
+
+- esp32 staging and led 
 
 - Add tahoma, tuya, hue, esp32 gateway, netatmo sec
 and external access
