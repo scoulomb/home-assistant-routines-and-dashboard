@@ -83,7 +83,7 @@ same with repo home-assistant-routines-and-dashboard
 Forbidden to check ci before 8bad4e72731ca9ea804450388727dd159687d8b7
 Outgoing change is what is not pushed
 19july 26 5:20pm: OK check DONE STOP
-Do not check before 63dfad814b55436587807f47221fce35ed000c1c, thenn 25eedefd54913e9c9a266e9f4ef42ed4a2b3a164 (can see commit in vs code if waiting on it)(atoll UI), and 9e55d11bbfd2bf97a9cdcebef32211f2b60ff178 (addition on hue, checked)
+Do not check before 63dfad814b55436587807f47221fce35ed000c1c, thenn 25eedefd54913e9c9a266e9f4ef42ed4a2b3a164 (can see commit in vs code if waiting on it)(atoll UI), and 9e55d11bbfd2bf97a9cdcebef32211f2b60ff178 (addition on hue, checked) and cdd4cdb4c07270b8866f0cffbb5bc0cbea7a8751 (20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED)
 OK
 
-So OK
+So OK again

@@ -677,4 +677,4 @@ Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Matter component](ht
 <!-- valid OK 3:42pm, doubt but addition OK in prev ci do not check: bd51fa82e9eb46dd0112da82b8bb4b00a4f3c459 OK-->
 
 <!-- 20 jul 2:28am, addition on hue and DIY is OK and concluded OK CONFIRMED-->
-<!-- 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED -->
+<!-- 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED: check commit cdd4cdb4c07270b8866f0cffbb5bc0cbea7a8751: 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMEDand well consisitent -->
