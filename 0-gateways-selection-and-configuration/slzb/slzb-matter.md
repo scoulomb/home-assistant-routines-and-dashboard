@@ -82,6 +82,8 @@ network_device: 192.168.8.192:6638
    - Click the three dots next to `OpenThread Border Router` → **Add to preferred network**
    - Then click the three dots again → **Use router for Android + iOS credentials**
    - See comment [below](#general)
+   - and [credentials note in the table](#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction)
+
 
 ## Step 5 — Reboot Home Assistant
 
@@ -563,6 +565,8 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 | **3. Matter-over-Thread — Google Home + Nest Hub** | Google Home app → Nest Hub (local) → Thread → bulb *(local control when on same Wi-Fi)* | Google app → Google servers → Nest Hub → Thread → bulb | Outbound only — Nest Hub keeps outbound connection to Google servers | local: **(h)**, remote: **(i)** |
 | **3. Matter-over-Thread — Alexa + Echo (Thread BR)** | Alexa app → Echo (local, Thread BR) → Thread → bulb *(local control when on same Wi-Fi)* | Alexa → Amazon servers → Echo (Thread BR) → Thread → bulb | Outbound only — Echo keeps outbound connection to Amazon servers | local: **(j)**, remote: **(k)** |
 
+> **Note:** "3. Matter-over-Thread — Apple Home + Apple TV" is preferred over "3. Matter-over-Thread — Apple Home, no Apple TV" if available. If no OTBR is present, the Apple TV is needed even for local control on older iPhones (pre-15 Pro) which have no Thread radio and need *some* border router to reach the Thread mesh. However, iPhone 15 Pro/Pro Max and the entire iPhone 16 line (except 16e) **do** have a built-in Thread radio — so these phones can reach Thread devices directly for on-demand local control without a separate border router. Apple still requires a home hub (Apple TV / HomePod) for automations, remote access, and persistent Thread BR functionality (the phone sleeps, leaves the house, etc.). This is not a double commissioning — iPhone and Apple TV share the **same Apple Home fabric**; Apple syncs Thread network credentials across all home devices via iCloud, so both act as border routers on the same Thread mesh (same concept as [Step 4](#step-4--configure-thread-integration) Thread credential sharing between BRs, but here within the same fabric rather than across different fabrics). Apple's framework dynamically picks which BR handles each command (iPhone if awake and local, Apple TV otherwise).
+
 > For Hue device we use 1 except:
 > ¹ This path was not used in our setup — Hue equipment was not added to Apple Home (or any other Matter controller) via the bridge's Matter (IP) bridging.
 > We did not use 2. Z2M AND 3. Thread for Hue Ligths.
@@ -582,6 +586,39 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 
 **Note**: Throughout this doc, "plugged in" for Apple TV means connected to power (it works in standby). When the Apple TV becomes available as a home hub, the Home app on iPhone receives a notification — but only after it has been seen for the first time (i.e., Apple TV powered on and Home app opened as done above).<!-- also when plug off apple TV -->
 <!-- do not detail more -->
+
+### Appendix — Thread device roles
+
+Thread defines several roles within the mesh network:
+
+| Role | What it does | Example in our setup |
+|------|-------------|----------------------|
+| **Border Router (BR)** | Bridges Thread mesh ↔ IP network (Wi-Fi/Ethernet) | SLZB OTBR, Apple TV, HomePod Mini, Nest Hub, Echo 4th gen, iPhone 15 Pro+ |
+| **Leader** | Elected router that manages the network (assigns router IDs, distributes network data). Only one at a time, auto-elected | Any router can become leader (often the BR) |
+| **Router** | Forwards packets within the mesh, extends range. Always powered on | Mains-powered devices (Hue Thread bulbs, smart plugs) |
+| **REED** (Router-Eligible End Device) | Acts as end device but can self-promote to router if needed | Mains-powered devices not yet promoted |
+| **End Device (SED/MED)** | Leaf node — sends/receives its own data only, doesn't forward. Can sleep to save power | Eve Weather, MYGGBETT (battery sensors) |
+| **Commissioner** | Authenticates and authorizes new devices to join (temporary role during pairing) | Your phone during Step 7 |
+
+```
+Border Router (bridges to IP)  ←── also a Router + can be Leader
+    │
+    ├── Router (forwards mesh traffic, always-on, e.g. Hue Thread bulb)
+    │       │
+    │       └── End Device (sleepy sensor, e.g. Eve Weather)
+    │
+    └── Router
+            │
+            └── End Device
+```
+
+Key points:
+- A BR is always also a Router (and can be the Leader). Multiple BRs can coexist on the same mesh (redundancy) — which is exactly what our setup does with SLZB + Apple TV + Nest Hub
+- Routers form the mesh backbone (max 32 per network). Mains-powered Thread devices (like Hue bulbs) typically act as routers, extending the mesh for other devices
+- End Devices (like Eve Weather) are battery-powered, sleep most of the time, and always communicate through their parent router
+- The SLZB mode page ([Step 1](#step-1--flash-the-radio-to-matter-over-thread-mode)) offers **Zigbee Router** mode — which is a mesh extender (forwards packets, no coordination). The Thread equivalent would be a plain Router (no IP bridging). In our setup the SLZB always runs as a **Border Router** because it's Ethernet-connected with the OTBR add-on — the whole point is bridging Thread ↔ IP. The Zigbee Router/Coordinator distinction maps to Thread roles: Zigbee Coordinator ≈ Border Router (central node bridging to IP), Zigbee Router ≈ Router (extends the mesh, forwards packets)
+
+<!--was in ppt iotmess too -->
 
 ## Other alternative
 
@@ -679,3 +716,4 @@ Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Matter component](ht
 <!-- 20 jul 2:28am, addition on hue and DIY is OK and concluded OK CONFIRMED-->
 <!-- 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED: check commit cdd4cdb4c07270b8866f0cffbb5bc0cbea7a8751: 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMEDand well consisitent -->
 <!-- OK CCL and addition does not invalidate the table it actually validates it -->
+<!-- 20 jul 11:45pm: OK RECCL "add idea on apple local without OTBR, and consistent and appendice loc fine OK -->
