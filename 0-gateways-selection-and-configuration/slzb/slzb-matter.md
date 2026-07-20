@@ -678,3 +678,4 @@ Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Matter component](ht
 
 <!-- 20 jul 2:28am, addition on hue and DIY is OK and concluded OK CONFIRMED-->
 <!-- 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED: check commit cdd4cdb4c07270b8866f0cffbb5bc0cbea7a8751: 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMEDand well consisitent -->
+<!-- OK CCL and addition does not invalidate the table it actually validates it -->
