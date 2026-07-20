@@ -539,6 +539,10 @@ The SwitchBot Curtain motor is a **Bluetooth** device — it has no Zigbee, Thre
 
 ## Local and Remote access, Home Assistant vs Hue app, remote access connection direction
 
+This section combines [Matter](./slzb-matter.md) and [Zigbee](./slzb-zigbee.md).
+
+See [communication protocol](../communication-protocol.md)
+
 Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 onward)](#thread-capable-bulbs-late-2025-onward) (options 1, 2, 3 to connect a bulb) and linking them to [Architecture with all fabrics and border routers](#architecture-with-all-fabrics-and-border-routers) (which details option 3) in terms of remote access flow and socket direction (see `External-IP-TCP-socket-establishment-direction-and-message-flow-direction.md`)<!-- stop link here-->:
 
 | Path | Local access flow | Remote access flow | Remote socket direction | Diagram ref. |
@@ -558,20 +562,68 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 | **3. Matter-over-Thread — Google Home + Nest Hub** | Google Home app → Nest Hub (local) → Thread → bulb *(local control when on same Wi-Fi)* | Google app → Google servers → Nest Hub → Thread → bulb | Outbound only — Nest Hub keeps outbound connection to Google servers | local: **(h)**, remote: **(i)** |
 | **3. Matter-over-Thread — Alexa + Echo (Thread BR)** | Alexa app → Echo (local, Thread BR) → Thread → bulb *(local control when on same Wi-Fi)* | Alexa → Amazon servers → Echo (Thread BR) → Thread → bulb | Outbound only — Echo keeps outbound connection to Amazon servers | local: **(j)**, remote: **(k)** |
 
+> For Hue device we use 1 except:
 > ¹ This path was not used in our setup — Hue equipment was not added to Apple Home (or any other Matter controller) via the bridge's Matter (IP) bridging.
+> We did not use 2. Z2M AND 3. Thread for Hue Ligths.
 <!-- wanted to detail what we use but use almost everythng so stop here -->
 
+> For Ikea Zigbee device, ZS06 and other we use 2.
 
-The table above also applies to Eve devices — for the Eve Weather, we used option **3** (Matter-over-Thread): paired to [HA first](#step-7--add-a-matter-device-thread), then added [Apple Home (with Eve app but wihtout possible as mentioned)](#adding-the-eve-app-firmware-updates--history) and [Google Home](#adding-eve-weather-to-google-home-via-nest-hub-secondary) as secondary fabrics (google home not kep as missing feature in HA now), as described in the [sections above](#adding-more-controllers-eg-google-home-with-nest-hub-secondary).
+> I did not subscribe to Nabu Casa but setup ready.
+
+> The table above also applies to Eve Matter and Ikea Matter devices — for the Eve Weather, we used option **3** (Matter-over-Thread): paired to [HA first](#step-7--add-a-matter-device-thread), then added [Apple Home (with Eve app but wihtout possible as mentioned)](#adding-the-eve-app-firmware-updates--history) and [Google Home](#adding-eve-weather-to-google-home-via-nest-hub-secondary) as secondary fabrics (google home not kep as missing feature in HA now), as described in the [sections above](#adding-more-controllers-eg-google-home-with-nest-hub-secondary). For Ikea device same apply except no Eve app (we have to pair apple home fabric via apple home app <!-- we will not test Apple home and Google additional fabric for Ikea devices -->))
 
 > **Key takeaway:** All vendor cloud paths (Hue, Apple, Google) require only outbound connections from local devices — no port forwarding needed. HA via Nabu Casa also requires no inbound port forwarding, but uses a bidirectional relay (HA maintains a persistent outbound WebSocket to Nabu Casa; the phone connects through it). HA via direct port forwarding or VPN is the only option that opens an inbound port on your router.
 
 > **Note:** In http://homeassistant.local:8123/config/dashboard → **Matter** you can see paired devices and the active Thread border routers (e.g. `ha-thread-xxxx`, `Home Assistant OpenThread Border Route`).
 
-**Note**: Throughout this doc, "plugged in" for Apple TV means connected to power (it works in standby). When the Apple TV becomes available as a home hub, the Home app on iPhone receives a notification — but only after it has been seen for the first time (i.e., Apple TV powered on and Home app opened as done above).
+**Note**: Throughout this doc, "plugged in" for Apple TV means connected to power (it works in standby). When the Apple TV becomes available as a home hub, the Home app on iPhone receives a notification — but only after it has been seen for the first time (i.e., Apple TV powered on and Home app opened as done above).<!-- also when plug off apple TV -->
 <!-- do not detail more -->
+
+
+## Tuya devices via Wi-Fi and Zigbee gateway as alternatives
+
+1. **Wi-Fi + Tuya app + HA integration:** pair the device directly in the Tuya app, then expose it to HA via the [Tuya integration](https://www.home-assistant.io/integrations/tuya/). Example: a Wi-Fi IR blaster such as the [Tuya Smart WLAN IR](https://www.amazon.fr/dp/B07MGR1YJX) — no Zigbee coordinator needed, but requires cloud connectivity.
+2. **Tuya Zigbee gateway + ZS06 + Tuya integration:** pair a Zigbee IR blaster (e.g. ZS06) to a Tuya Zigbee gateway instead of the SLZB, then expose all paired devices to HA via the [Tuya integration](https://www.home-assistant.io/integrations/tuya/). This avoids Z2M but still requires the Tuya cloud for the HA integration. A local alternative is the [Tuya API](https://github.com/scoulomb/home-assistant/tree/main/Tuya-IR-controller).
+
+## DIY devices — Wi-Fi, Zigbee, and Matter
+
+This section combines [Matter](./slzb-matter.md) and [Zigbee](./slzb-zigbee.md).
+
+See [communication protocol](../communication-protocol.md)
+
+All three radio types can be built as DIY devices using ESP32 variants flashed with [ESPHome](https://esphome.io/):
+
+### DIY Wi-Fi device (ESP32)
+
+Use a standard **ESP32** with ESPHome — fully local, no cloud. Example: a custom IR blaster using the ESPHome `remote_transmitter` component. See [../esp32/README.md](../esp32/README.md) for the wiring and config used in this setup.
+
+> This also shows that the Tuya WLAN IR blaster functionality can be replicated with an ESP32 without any cloud dependency.
+
+### DIY Zigbee device (ESP32-H2 or ESP32-C6)
+
+Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Zigbee component](https://esphome.io/components/zigbee.html). The device pairs directly into **Z2M on Radio 2** — exactly like any commercial Zigbee device (ZS06, IKEA, Hue, etc.).
+
+### DIY Matter-over-Thread device (ESP32-H2 or ESP32-C6)
+
+Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Matter component](https://esphome.io/components/matter.html). The device commissions into **HA Matter Server via the SLZB OTBR (Radio 1)** — exactly like the Eve Weather or IKEA MYGGBETT.
+
+### Chip comparison
+
+| | ESP32 (classic) | ESP32-S3 | ESP32-H2 | ESP32-C6 |
+|---|---|---|---|---|
+| **Radio** | Wi-Fi + BT | Wi-Fi + BT 5 LE | 802.15.4 only | Wi-Fi + 802.15.4 + BT |
+| **DIY Wi-Fi** | ✅ | ✅ (more powerful) | ❌ | ✅ |
+| **DIY Zigbee** | ❌ | ❌ | ✅ → Z2M Radio 2 | ✅ → Z2M Radio 2 |
+| **DIY Matter** | ❌ | ❌ | ✅ → HA Matter Server / Radio 1 | ✅ → HA Matter Server / Radio 1 |
+| **ESPHome support** | ✅ full | ✅ full | ✅ (~2024) | ✅ (~2024) |
+
+> **ESP32-S3 vs classic ESP32:** same Wi-Fi + Bluetooth radio profile (no 802.15.4), but more powerful CPU/RAM — useful for heavier ESPHome tasks (voice, camera, display) but not for Zigbee or Matter-over-Thread.
+
 
 <!-- OK:19 jul 3:20 am fully ccl -->
 <!-- 3:36 pm FULLY reccl done -->
 
 <!-- valid OK 3:42pm, doubt but addition OK in prev ci do not check: bd51fa82e9eb46dd0112da82b8bb4b00a4f3c459 OK-->
+
+<!-- 20 jul 2:28am, addition on hue and DIY is OK and concluded OK CONFIRMED-->
