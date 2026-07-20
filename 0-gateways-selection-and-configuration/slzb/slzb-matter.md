@@ -549,6 +549,7 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 |------|------------------|--------------------|------------------------|---------------|
 | **1. Hue Bridge (Zigbee) — Hue app** | Hue app → Hue Bridge (local API/mDNS) → Zigbee → bulb *(direct, no cloud)* | Hue app → Hue cloud → Hue Bridge → Zigbee → bulb | Outbound only — Hue Bridge keeps outbound connection to Hue cloud | — |
 | **1. Hue Bridge (Zigbee) — Alexa cloud skill** | Same as remote — Alexa always routes via cloud even locally | Alexa → Hue cloud → Hue Bridge → Zigbee → bulb | Outbound only | — |
+| **1. Hue Bridge (Zigbee) — Google Home cloud skill (pre-Matter)** | Same as remote — Google always routed via cloud even locally (before Matter) | Google Home → Google servers → Hue cloud → Hue Bridge → Zigbee → bulb | Outbound only | — |
 | **1. Hue Bridge (Zigbee) — HA via Nabu Casa** | HA → Hue Bridge local API → Zigbee → bulb *(direct)* | HA app → Nabu Casa ↔ HA → Hue Bridge → Zigbee → bulb | Outbound (Nabu Casa relay) | — |
 | **1. Hue Bridge (Zigbee) — HA via NAT/VPN** | HA → Hue Bridge local API → Zigbee → bulb *(direct)* | Phone → port forward / VPN → HA → Hue Bridge → Zigbee → bulb — see [external access](https://github.com/scoulomb/home-assistant/tree/main/2025-new-gen-setup/external-access) | **Inbound** port needed (port forward) or VPN tunnel | — |
 | **1. Hue Bridge (Zigbee) — Matter (IP) consumer e.g. Apple Home** ¹ | Any Matter controller (Apple Home, Google Home, Alexa, HA…) → Hue Bridge (Matter/IP) → Zigbee → bulb *(direct, local)* | e.g. Apple app → Apple servers → Apple TV/HomePod → Hue Bridge (Matter/IP) → Zigbee → bulb | Outbound only (depends on controller — Apple TV/HomePod, Nest Hub, Echo, etc.) | — |
@@ -565,6 +566,8 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 > For Hue device we use 1 except:
 > ¹ This path was not used in our setup — Hue equipment was not added to Apple Home (or any other Matter controller) via the bridge's Matter (IP) bridging.
 > We did not use 2. Z2M AND 3. Thread for Hue Ligths.
+
+> **Note on Google Home pre-Matter vs Matter:** Before Matter, Google Home controlled Hue lights via the same cloud-to-cloud pattern as Alexa (Google servers → Hue cloud → Hue Bridge). With Matter (IP), Google Home can now control Hue lights locally via the Nest Hub acting as a Matter controller on the LAN — bypassing both cloud services entirely. The same applies to Alexa with Echo devices that support Matter.
 <!-- wanted to detail what we use but use almost everythng so stop here -->
 
 > For Ikea Zigbee device, ZS06 and other we use 2.
@@ -580,11 +583,58 @@ Comparing the three Hue bulb access paths from [Thread-capable bulbs (late 2025 
 **Note**: Throughout this doc, "plugged in" for Apple TV means connected to power (it works in standby). When the Apple TV becomes available as a home hub, the Home app on iPhone receives a notification — but only after it has been seen for the first time (i.e., Apple TV powered on and Home app opened as done above).<!-- also when plug off apple TV -->
 <!-- do not detail more -->
 
+## Other alternative
 
-## Tuya devices via Wi-Fi and Zigbee gateway as alternatives
+### Tuya devices via Wi-Fi and Zigbee gateway as alternatives
 
 1. **Wi-Fi + Tuya app + HA integration:** pair the device directly in the Tuya app, then expose it to HA via the [Tuya integration](https://www.home-assistant.io/integrations/tuya/). Example: a Wi-Fi IR blaster such as the [Tuya Smart WLAN IR](https://www.amazon.fr/dp/B07MGR1YJX) — no Zigbee coordinator needed, but requires cloud connectivity.
 2. **Tuya Zigbee gateway + ZS06 + Tuya integration:** pair a Zigbee IR blaster (e.g. ZS06) to a Tuya Zigbee gateway instead of the SLZB, then expose all paired devices to HA via the [Tuya integration](https://www.home-assistant.io/integrations/tuya/). This avoids Z2M but still requires the Tuya cloud for the HA integration. A local alternative is the [Tuya API](https://github.com/scoulomb/home-assistant/tree/main/Tuya-IR-controller).
+
+### IKEA
+
+Similarly, for IKEA devices we could use the TRÅDFRI gateway or Dirigera hub with HA. These are two different products:
+
+| | **TRÅDFRI Gateway** | **DIRIGERA Hub** |
+|---|---|---|
+| **Released** | ~2017 | 2022 |
+| **Status** | Legacy (still supported, no new features) | Current — IKEA's active hub |
+| **Protocols (radio)** | Zigbee only | Zigbee + **Thread** |
+| **Matter** | ❌ No | ✅ Yes — both a Matter bridge (exposes Zigbee devices over IP) and a Matter controller (can pair Matter devices from other brands) |
+| **Thread border router** | ❌ No | ✅ Yes — supports Thread 1.4 credential sharing |
+| **App** | IKEA Home smart 1 (old) | IKEA Home smart (new, redesigned) |
+| **Remote access** | ❌ No (local only) | ✅ Yes — "Control Anywhere" feature |
+| **HA integration** | ✅ Native [`tradfri`](https://www.home-assistant.io/integrations/tradfri/) integration (local API via CoAP) | ❌ No native HA integration — only usable as a Matter bridge (HA sees devices exposed via Matter over IP) |
+| **Local API** | CoAP (used by HA integration + pytradfri) | REST API was available but **discontinued by IKEA** |
+| **Device capacity** | ~100 devices | Higher capacity (more memory) |
+| **Network uplink** | Ethernet only | Ethernet + Wi-Fi |
+| **Future** | Dead-end — IKEA moving all-in on Thread/Matter from 2026 | Actively developed — full range revamp with Matter announced |
+
+Comparing to the [table above](#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction):
+
+- **Zigbee (TRÅDFRI or Dirigera)** — similar to option **1** (Philips Hue Bridge). Options 1 and the bonus (Echo built-in Zigbee hub) are very close since both use Zigbee, but the TRÅDFRI/Dirigera gateway is closer to option 1 as it is a dedicated vendor hub. The TRÅDFRI gateway has a native HA integration; the Dirigera does not (only Matter bridging over IP).
+- **Thread (Dirigera only)** — similar to option **3** (and bonus Echo as Thread BR). The Dirigera is a vendor-specific Thread border router. For Thread this doesn't change much in principle, except that the Dirigera is not as well integrated in HA as OTBR, Alexa (Echo), or Google (Nest Hub):
+  - Dirigera supports **Thread 1.4 credential sharing**, but HA OS + OTBR does not support Thread 1.4 yet (only the Docker version does as of mid-2025) — so joining the Dirigera to the same Thread network as HA's OTBR is harder than with Google/Apple/Amazon border routers that use the phone-based credential sharing from [Step 4](#step-4--configure-thread-integration).
+  - There is **no native HA integration** for the Dirigera hub (the old TRÅDFRI integration only works with the legacy TRÅDFRI gateway, not Dirigera), and IKEA discontinued their REST API for credential management.
+
+> **Note:** In our setup we don't use either hub — IKEA Zigbee devices go directly to Z2M on Radio 2, and IKEA Matter-over-Thread devices go to HA's OTBR on Radio 1 (see [IKEA Devices](#ikea-devices) above). The TRÅDFRI/Dirigera comparison is included here as an alternative path analogous to the Hue Bridge and Tuya gateway sections.
+
+
+### Tahoma (Somfy)
+
+The Somfy TaHoma box supports **Zigbee**, **Somfy io** (proprietary bidirectional), and **Somfy RTS** (proprietary unidirectional). It can also control **Philips Hue lights** — not via its own Zigbee radio, but by connecting to the Hue Bridge over the local network API (you press the push-link button on the Hue Bridge to pair, same local LAN discovery mechanism as HA's Hue integration). See [Hue devices](#hue-devices) for more on the Hue Bridge.
+
+We use it with the [HA Overkiz integration](https://www.home-assistant.io/integrations/overkiz/) (formerly Somfy TaHoma integration), which connects to Somfy's cloud to expose all paired devices in HA.
+
+Similar to the Hue Bridge for Zigbee (option **1** in the [table above](#local-and-remote-access-home-assistant-vs-hue-app-remote-access-connection-direction)) — TaHoma is a dedicated vendor hub that bridges its proprietary protocols (io/RTS) and Zigbee devices to HA via the cloud integration.
+
+See [above](#tahoma-somfy)
+
+ETC...
+
+<!-- given parallel well done with table above we are good -->
+
+Also note; osram plug connected to hue hub (otption 1) and not z2m (option 2)
+<!-- link meesage lbc and ZLL but do not link more stop, ppt iotmess remved as good recap here -->
 
 ## DIY devices — Wi-Fi, Zigbee, and Matter
 
@@ -627,3 +677,4 @@ Use an **ESP32-H2** or **ESP32-C6** flashed with ESPHome's [Matter component](ht
 <!-- valid OK 3:42pm, doubt but addition OK in prev ci do not check: bd51fa82e9eb46dd0112da82b8bb4b00a4f3c459 OK-->
 
 <!-- 20 jul 2:28am, addition on hue and DIY is OK and concluded OK CONFIRMED-->
+<!-- 20 jul 5:42pm, addition ikea and co OK STOP CCL CONFIRMED -->
